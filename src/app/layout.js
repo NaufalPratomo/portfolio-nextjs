@@ -64,10 +64,8 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-screen w-full">
-        <SmoothScrollProvider>
-          <main>{children}</main>
-        </SmoothScrollProvider>
+      <body className="min-h-screen w-full overflow-x-clip">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <Analytics />
       </body>
     </html>

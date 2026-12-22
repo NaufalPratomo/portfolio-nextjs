@@ -17,7 +17,6 @@ const neutral = {
 };
 
 // The single accent (terracotta). 600 passes 5.2:1 on paper, 400 passes 7.5:1 on the dark background.
-// "blue" and "sky" point at it on purpose: older components still say blue-600, and they now follow the accent.
 const accent = {
   50: '#FDF4EE',
   100: '#FAE5D6',
@@ -44,8 +43,6 @@ module.exports = {
       colors: {
         slate: neutral,
         accent,
-        blue: accent,
-        sky: accent,
       },
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],

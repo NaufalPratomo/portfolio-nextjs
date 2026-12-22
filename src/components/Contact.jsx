@@ -32,7 +32,7 @@ function CopyEmail() {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-[44px] items-center rounded-md border border-slate-500 px-4 text-sm font-medium text-slate-50 hover:border-accent-400 hover:text-accent-400"
+        className="inline-flex min-h-[44px] items-center rounded-md border border-slate-400 px-4 text-sm font-medium text-slate-50 hover:border-accent-400 hover:text-accent-400"
       >
         Salin email
       </button>
@@ -46,7 +46,7 @@ function CopyEmail() {
 
 export default function Contact() {
   return (
-    <section
+    <footer
       id="contact"
       className="border-t border-slate-800 bg-slate-900 px-5 py-20 text-slate-50 sm:px-8 md:py-28 dark:bg-slate-900"
     >
@@ -88,6 +88,6 @@ export default function Contact() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </footer>
   );
 }

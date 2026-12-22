@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Reveal from './Reveal';
 
 // Soft skills (time management, critical thinking) were dropped: they are claims, not evidence.
@@ -24,19 +24,26 @@ const skillCategories = [
 
 export default function Skills() {
   const [categories, setCategories] = useState(skillCategories);
+  const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setFailed(false);
     fetch('/api/skills')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.success && data.data && Array.isArray(data.data.categories) && data.data.categories.length > 0) {
           setCategories(data.data.categories);
         }
       })
-      .catch(() => {
-        // The bundled list is already on screen.
-      });
+      .catch(() => setFailed(true));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
     <section
@@ -50,6 +57,19 @@ export default function Skills() {
             Teknologi yang saya pakai untuk merancang, membangun, dan memelihara aplikasi.
           </p>
         </Reveal>
+
+        {failed && (
+          <p role="status" className="mt-6 text-sm text-slate-700 dark:text-slate-300">
+            Data terbaru gagal dimuat, jadi yang tampil adalah versi tersimpan.{' '}
+            <button
+              type="button"
+              onClick={load}
+              className="min-h-[44px] font-medium text-accent-700 underline underline-offset-4 hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              Muat ulang
+            </button>
+          </p>
+        )}
 
         <dl className="mt-10 md:mt-14">
           {categories.map((category) => (

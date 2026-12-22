@@ -108,16 +108,38 @@ function ProjectItem({ project, onPreview }) {
   );
 }
 
+const INITIAL_VISIBLE_PER_LIST = 4;
+
 function ProjectList({ title, projects, onPreview }) {
+  const [expanded, setExpanded] = useState(false);
   if (!projects.length) return null;
+  const hasMore = projects.length > INITIAL_VISIBLE_PER_LIST;
+  const visibleProjects = expanded || !hasMore ? projects : projects.slice(0, INITIAL_VISIBLE_PER_LIST);
+  const hiddenCount = projects.length - INITIAL_VISIBLE_PER_LIST;
+
   return (
     <Reveal className="mt-14 md:mt-20">
-      <h3 className="font-display text-2xl text-slate-900 dark:text-slate-50">{title}</h3>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-display text-2xl text-slate-900 dark:text-slate-50">{title}</h3>
+        <span className="meta">{projects.length} proyek</span>
+      </div>
       <ul className="mt-6 grid lg:grid-cols-2 lg:gap-x-12">
-        {projects.map((project) => (
+        {visibleProjects.map((project) => (
           <ProjectItem key={project.title} project={project} onPreview={onPreview} />
         ))}
       </ul>
+      {hasMore && (
+        <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex min-h-[44px] items-center rounded-md border border-slate-500 px-5 text-sm font-medium text-slate-900 hover:border-accent-600 hover:text-accent-700 dark:border-slate-400 dark:text-slate-100 dark:hover:border-accent-400 dark:hover:text-accent-400"
+          >
+            {expanded ? `Tampilkan lebih sedikit` : `Tampilkan ${hiddenCount} proyek lainnya`}
+          </button>
+        </div>
+      )}
     </Reveal>
   );
 }
@@ -132,7 +154,10 @@ export default function Projects() {
   const load = useCallback(() => {
     setFailed(false);
     fetch('/api/projects')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (!data.success || !Array.isArray(data.data)) throw new Error('Unexpected response');
         const client = data.data.filter((p) => p.category === 'client');

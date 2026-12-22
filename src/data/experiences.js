@@ -1,6 +1,6 @@
 // Fallback content shown when /api/experiences is empty or unreachable.
 export const initialExperiences = [
-{
+  {
     title: 'Back End Developer',
     company: 'PT Indolakto',
     type: 'Internship',
@@ -10,8 +10,8 @@ export const initialExperiences = [
     locationType: 'On-site',
     logo: '/images/logopt/logo-indolakto.png',
     skills: ['Back-End Web Development', 'Mqtt', 'Back-end Operations', 'Server Side Programming'],
-},
-{
+  },
+  {
     title: 'Web Developer',
     company: 'PT. XYZ',
     type: 'Freelance',
@@ -19,12 +19,13 @@ export const initialExperiences = [
     duration: '1 mo',
     location: 'Indonesia',
     locationType: 'Remote',
-    description: 'Membangun aplikasi dashboard HR & GA (Human Resources & General Affairs) full-stack terintegrasi untuk PT XYZ (perusahaan agribisnis kelapa sawit nasional). Dashboard ini mendigitalisasi pemantauan Hari Kerja Normal Efektif (HKNE) karyawan operasional (Panen, Infield, Rawat), absensi, serta pelacakan realisasi anggaran biaya. Dilengkapi fitur manajemen aset dan jatuh tempo pajak kendaraan operasional untuk meminimalkan denda serta mendukung efisiensi biaya secara real-time.',
+    description:
+      'Membangun dashboard HR & GA full-stack untuk pemantauan HKNE karyawan operasional, absensi, realisasi anggaran, aset, dan pajak kendaraan.',
     initials: 'XYZ',
     media: '/images/projects/DashboardHRGA.jpg',
     skills: ['Full-Stack Development'],
-},
-{
+  },
+  {
     title: 'Back End Developer',
     company: 'UTERO INDONESIA',
     type: 'Internship',
@@ -34,8 +35,8 @@ export const initialExperiences = [
     locationType: 'On-site',
     logo: '/images/logopt/utero-logo.png',
     skills: ['Back-End Web Development'],
-},
-{
+  },
+  {
     title: 'Project Manager',
     company: 'WebQuest ID',
     type: 'Self-employed',
@@ -45,8 +46,8 @@ export const initialExperiences = [
     locationType: 'Hybrid',
     logo: '/images/logopt/webquest-logo.png',
     skills: ['Full-Stack Development and Project Management'],
-},
-{
+  },
+  {
     title: 'Fullstack Developer',
     company: 'PT. Palma Serasih Tbk.',
     type: 'Freelance',
@@ -54,12 +55,13 @@ export const initialExperiences = [
     duration: '5 mos',
     location: 'Jakarta, Indonesia',
     locationType: 'Remote',
-    description: 'Membangun sistem manajemen operasional perkebunan berbasis web untuk memusatkan proses pencatatan, monitoring, dan pelaporan dalam satu platform terintegrasi. Sistem ini mencakup manajemen data master (lokasi, karyawan, kelompok kerja), transaksi harian lapangan (absensi, panen, pekerjaan, angkut, taksasi), hingga rekap dan verifikasi laporan untuk kebutuhan operasional dan manajerial. Dengan dashboard dan alur kerja yang terstruktur, PALMA ROOTS membantu tim mempercepat input data, mengurangi kesalahan manual, meningkatkan transparansi progres kerja, serta memudahkan pengambilan keputusan berbasis data.',
+    description:
+      'Membangun PALMA ROOTS untuk pencatatan transaksi lapangan perkebunan harian, pengelolaan data master, dan verifikasi laporan.',
     logo: '/images/logopt/palma-logo.png',
     media: '/images/projects/palmaroots.png',
     skills: ['Full-Stack Development and Project Management'],
-},
-{
+  },
+  {
     title: 'Frontend Web Developer',
     company: 'PT. XYZ',
     type: 'Freelance',
@@ -67,8 +69,9 @@ export const initialExperiences = [
     duration: '2 mos',
     location: 'Indonesia',
     locationType: 'Remote',
-    description: 'Berkolaborasi dengan stakeholder dari PT XYZ untuk memahami kebutuhan bisnis dan Key Performance Indicators (KPI) yang perlu dimonitor. Dashboard ini bertujuan untuk meningkatkan efisiensi operasional dan mendukung pengambilan keputusan strategis berbasis data untuk perusahaan agribisnis/kelapa sawit nasional.',
+    description:
+      'Merancang antarmuka dashboard biaya produksi harian dan KPI operasional bersama stakeholder perkebunan.',
     initials: 'XYZ',
     skills: ['Front-End Development'],
-}
+  },
 ];

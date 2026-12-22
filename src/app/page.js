@@ -13,13 +13,15 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Achievements />
-      <CopyrightSection />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Achievements />
+        <CopyrightSection />
+      </main>
       <Contact />
     </>
   );

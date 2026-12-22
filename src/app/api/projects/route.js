@@ -90,7 +90,6 @@ const initialProjects = [
     image: '/images/projects/frugalin.png',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'MongoDB', 'Next-Auth', 'Tesseract.js', 'OpenRouter API', 'PWA'],
     link: 'https://frugalin-aja.vercel.app/',
-    tryMe: true,
     order: 9,
   },
   {
@@ -101,7 +100,6 @@ const initialProjects = [
     image: '/images/projects/iqroquran.png',
     tags: ['Next.js', 'React', 'Tailwind CSS', 'Local Storage'],
     link: 'https://iqro-quran-delta.vercel.app/',
-    tryMe: true,
     order: 10,
   },
   {
@@ -112,7 +110,6 @@ const initialProjects = [
     image: '/images/projects/matchvibe.png',
     tags: ['Next.js', 'React', 'Tailwind CSS', 'Zustand', 'Framer Motion'],
     link: 'https://match-vibe-six.vercel.app/',
-    tryMe: true,
     order: 11,
   },
   {
@@ -123,7 +120,6 @@ const initialProjects = [
     image: '/images/projects/mototracker.png',
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NextAuth', 'MongoDB'],
     link: 'https://mototracker.vercel.app/',
-    tryMe: true,
     order: 12,
   },
   {
@@ -134,7 +130,6 @@ const initialProjects = [
     image: '/images/projects/attendify.png',
     tags: ['Next.js 16', 'React 19', 'Tailwind CSS'],
     link: 'https://attendify-three-sigma.vercel.app/',
-    tryMe: true,
     order: 13,
   },
   {
@@ -145,7 +140,6 @@ const initialProjects = [
     image: '/images/projects/deadlinereminderapp.png',
     tags: ['Next.js', 'MongoDB', 'TailwindCSS'],
     link: 'https://deadline-reminder-app.vercel.app/',
-    tryMe: true,
     order: 14,
   },
   {

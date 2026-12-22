@@ -20,12 +20,12 @@ export default function About() {
         <Reveal delay={0.08}>
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-slate-800 dark:text-slate-200">
             <p>
-              Saya mengerjakan sistem untuk perkebunan sawit, analitik billboard, dan dashboard operasional
-              perusahaan, dengan Next.js, React, Node.js, dan Laravel.
+              Saat ini saya menempuh D4 Teknik Informatika di Politeknik Negeri Malang sambil mengerjakan
+              sistem perkebunan sawit, analitik billboard, dan dashboard lintas divisi.
             </p>
             <p className="text-slate-700 dark:text-slate-300">
-              Saya terbiasa menangani integrasi database, optimasi query, komunikasi realtime (MQTT dan REST
-              API), serta antarmuka yang responsif.
+              Pekerjaan harian saya meliputi perancangan API, integrasi dan optimasi query database,
+              komunikasi realtime melalui MQTT dan REST API, serta penyusunan antarmuka responsif.
             </p>
           </div>
 

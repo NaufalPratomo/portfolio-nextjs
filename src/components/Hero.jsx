@@ -14,8 +14,8 @@ export default function Hero() {
             className="rise mt-6 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl dark:text-slate-300"
             style={{ '--d': '120ms' }}
           >
-            Mahasiswa D4 Teknik Informatika di Politeknik Negeri Malang. Saya membangun aplikasi web full-stack
-            dengan Next.js, React, Node.js, dan Laravel, dari antarmuka sampai API dan database.
+            Web developer full-stack di Malang. Membangun antarmuka, API, dan integrasi database untuk
+            kebutuhan operasional perusahaan dan produk web.
           </p>
 
           <div className="rise mt-9 flex flex-wrap items-center gap-x-8 gap-y-3" style={{ '--d': '220ms' }}>

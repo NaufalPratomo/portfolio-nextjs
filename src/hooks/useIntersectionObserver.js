@@ -10,13 +10,14 @@ export const useIntersectionObserver = (options = {}) => {
     const element = elementRef.current;
     if (!element) return;
 
+    const triggerOnce = options.triggerOnce !== false;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setIsInView(true);
-        if (options.triggerOnce) {
+        if (triggerOnce) {
           observer.disconnect();
         }
-      } else if (!options.triggerOnce) {
+      } else if (!triggerOnce) {
         setIsInView(false);
       }
     }, {
@@ -31,7 +32,7 @@ export const useIntersectionObserver = (options = {}) => {
         observer.unobserve(element);
       }
     };
-  }, [options.threshold, options.rootMargin]);
+  }, [options.threshold, options.rootMargin, options.triggerOnce]);
 
   return [elementRef, isInView];
 };

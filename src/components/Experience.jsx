@@ -1,10 +1,25 @@
 "use client";
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Reveal from './Reveal';
 import ClampText from './ClampText';
 import { getExperienceDuration, sortExperiencesByDate } from '@/lib/dateUtils';
 import { initialExperiences } from '@/data/experiences';
+
+const TYPE_LABEL = {
+  Internship: 'Magang',
+  Freelance: 'Lepas',
+  'Self-employed': 'Mandiri',
+  'Full-time': 'Penuh waktu',
+  'Part-time': 'Paruh waktu',
+  Contract: 'Kontrak',
+};
+
+const LOCATION_TYPE_LABEL = {
+  'On-site': 'Di lokasi',
+  Remote: 'Jarak jauh',
+  Hybrid: 'Hibrida',
+};
 
 function Logo({ exp }) {
   return (
@@ -22,19 +37,26 @@ function Logo({ exp }) {
 
 export default function Experience() {
   const [experiences, setExperiences] = useState(() => sortExperiencesByDate(initialExperiences));
+  const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setFailed(false);
     fetch('/api/experiences')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.success && Array.isArray(data.data) && data.data.length > 0) {
           setExperiences(sortExperiencesByDate(data.data));
         }
       })
-      .catch(() => {
-        // The bundled list above is already on screen, so a failed refresh needs no message.
-      });
+      .catch(() => setFailed(true));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
     <section id="experience" className="border-t border-slate-200 px-5 py-20 sm:px-8 md:py-28 dark:border-slate-800">
@@ -43,16 +65,33 @@ export default function Experience() {
           <h2 className="section-title">Pengalaman kerja</h2>
         </Reveal>
 
+        {failed && (
+          <p role="status" className="mt-6 text-sm text-slate-700 dark:text-slate-300">
+            Data terbaru gagal dimuat, jadi yang tampil adalah versi tersimpan.{' '}
+            <button
+              type="button"
+              onClick={load}
+              className="min-h-[44px] font-medium text-accent-700 underline underline-offset-4 hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              Muat ulang
+            </button>
+          </p>
+        )}
+
         <ol className="mt-10 md:mt-14">
           {experiences.map((exp, i) => {
             const duration = getExperienceDuration(exp.date, exp.duration);
+            const typeLabel = exp.type ? TYPE_LABEL[exp.type] || exp.type : null;
+            const locTypeLabel = exp.locationType
+              ? LOCATION_TYPE_LABEL[exp.locationType] || exp.locationType
+              : null;
             return (
               <li key={`${exp.company}-${exp.date}-${i}`}>
                 <Reveal>
                   <div className="grid gap-3 border-t border-slate-200 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 dark:border-slate-800">
                     <div className="meta">
                       <p>{exp.date}</p>
-                      {duration && <p className="mt-1 text-slate-500">{duration}</p>}
+                      {duration && <p className="mt-1 text-slate-600 dark:text-slate-400">{duration}</p>}
                     </div>
 
                     <div className="max-w-3xl">
@@ -64,11 +103,13 @@ export default function Experience() {
                           </h3>
                           <p className="text-slate-700 dark:text-slate-300">
                             {exp.company}
-                            {exp.type && <span className="text-slate-500"> · {exp.type}</span>}
+                            {typeLabel && (
+                              <span className="text-slate-600 dark:text-slate-400"> · {typeLabel}</span>
+                            )}
                           </p>
                           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                             {exp.location}
-                            {exp.locationType && ` (${exp.locationType})`}
+                            {locTypeLabel && ` (${locTypeLabel})`}
                           </p>
                         </div>
                       </div>

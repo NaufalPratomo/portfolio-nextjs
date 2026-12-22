@@ -540,33 +540,34 @@ export default function AdminDashboard() {
   // Render Login Modal if not authenticated
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-        <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 p-8 rounded-3xl max-w-md w-full shadow-2xl">
+      <main className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div className="bg-slate-900 border border-slate-800 p-8 rounded-md max-w-md w-full">
           <div className="text-center mb-8">
-            <div className="inline-flex p-3 rounded-2xl bg-sky-500/10 text-sky-400 mb-3">
-              <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="inline-flex p-3 rounded-md bg-accent-400/10 text-accent-400 mb-3">
+              <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-white">Admin Dashboard Login</h1>
+            <h1 className="font-display text-2xl text-white">Login Admin</h1>
             <p className="text-sm text-slate-400 mt-1">Masukkan kata sandi admin untuk mengelola portofolio</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Password Admin</label>
+              <label htmlFor="admin-password" className="block text-xs font-medium text-slate-300 mb-2">Password Admin</label>
               <input
+                id="admin-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Masukkan PIN / Password"
-                className="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all"
+                placeholder="Masukkan password"
+                className="w-full min-h-[44px] bg-slate-950 border border-slate-700 rounded-md px-4 py-2.5 text-white focus:border-accent-400 transition-colors"
                 required
               />
             </div>
 
             {authError && (
-              <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm p-3 rounded-xl">
+              <div role="alert" className="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm p-3 rounded-md">
                 {authError}
               </div>
             )}
@@ -574,29 +575,30 @@ export default function AdminDashboard() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl shadow-md transition-all disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-semibold rounded-md transition-colors disabled:opacity-50"
             >
               {loading ? 'Verifikasi...' : 'Masuk Dashboard'}
             </button>
           </form>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8">
+    <main className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl gap-4">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 border border-slate-800 p-6 rounded-md gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white">
+            <h1 className="font-display text-2xl md:text-3xl text-white">
               Portfolio CMS Dashboard
             </h1>
-            <p className="text-sm text-slate-400">Kelola data Experience, Projects, Skills, & Achievements (MongoDB + Cloudinary)</p>
+            <p className="text-sm text-slate-400">Kelola data Experience, Projects, Skills, dan Achievements (MongoDB + Cloudinary)</p>
           </div>
 
           <button
+            type="button"
             onClick={async () => {
               try {
                 await fetch('/api/auth/logout', { method: 'POST' });
@@ -606,15 +608,15 @@ export default function AdminDashboard() {
               document.cookie = 'admin_session=; Max-Age=0; path=/;';
               setIsAuthenticated(false);
             }}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold rounded-xl border border-slate-700 transition-all"
+            className="min-h-[44px] px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium rounded-md border border-slate-600 transition-colors"
           >
             Logout
           </button>
-        </div>
+        </header>
 
         {/* Success Alert Message */}
         {message && (
-          <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-2xl text-sm font-medium flex items-center gap-2 animate-fade-in">
+          <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-md text-sm font-medium flex items-center gap-2 animate-fade-in">
             <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
             </svg>
@@ -623,7 +625,7 @@ export default function AdminDashboard() {
         )}
 
         {/* Tab Selector */}
-        <div className="flex flex-wrap gap-2 bg-slate-900/80 p-2 rounded-2xl border border-slate-800">
+        <div className="flex flex-wrap gap-2 bg-slate-900/80 p-2 rounded-md border border-slate-800">
           {[
             {
               id: 'experience',
@@ -677,9 +679,9 @@ export default function AdminDashboard() {
                 setActiveTab(tab.id);
                 setEditingId(null);
               }}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-md font-bold text-sm transition-all ${
                 activeTab === tab.id
-                  ? 'bg-sky-600 text-white shadow-md'
+                  ? 'bg-accent-600 text-white'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
               }`}
             >
@@ -693,7 +695,7 @@ export default function AdminDashboard() {
         {activeTab === 'experience' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Form */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl space-y-4">
+            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-md space-y-4">
               <h2 className="text-xl font-bold text-white">{editingId ? 'Edit Experience' : 'Tambah Experience'}</h2>
               <form onSubmit={saveExperience} className="space-y-3">
                 <input
@@ -701,7 +703,7 @@ export default function AdminDashboard() {
                   placeholder="Jabatan / Title (mis: Back End Developer)"
                   value={expForm.title}
                   onChange={(e) => setExpForm({ ...expForm, title: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:border-sky-500 outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white focus:border-accent-400"
                   required
                 />
                 <input
@@ -709,14 +711,14 @@ export default function AdminDashboard() {
                   placeholder="Perusahaan / Company (mis: PT Indolakto)"
                   value={expForm.company}
                   onChange={(e) => setExpForm({ ...expForm, company: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:border-sky-500 outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white focus:border-accent-400"
                   required
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <select
                     value={expForm.type}
                     onChange={(e) => setExpForm({ ...expForm, type: e.target.value })}
-                    className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:border-sky-500 outline-none"
+                    className="bg-slate-950 border border-slate-800 rounded-md px-3 py-2.5 text-sm text-white focus:border-accent-400"
                   >
                     <option value="Internship">Internship</option>
                     <option value="Freelance">Freelance</option>
@@ -726,7 +728,7 @@ export default function AdminDashboard() {
                   <select
                     value={expForm.locationType}
                     onChange={(e) => setExpForm({ ...expForm, locationType: e.target.value })}
-                    className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:border-sky-500 outline-none"
+                    className="bg-slate-950 border border-slate-800 rounded-md px-3 py-2.5 text-sm text-white focus:border-accent-400"
                   >
                     <option value="On-site">On-site</option>
                     <option value="Remote">Remote</option>
@@ -735,15 +737,15 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Date Picker Section */}
-                <div className="bg-slate-950/80 border border-slate-800 p-3.5 rounded-2xl space-y-2.5">
+                <div className="bg-slate-950/80 border border-slate-800 p-3.5 rounded-md space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-sky-400">Rentang Waktu / Periode</label>
-                    <label className="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg hover:border-sky-500/50 transition-colors select-none">
+                    <label className="text-xs font-semibold text-accent-400">Rentang Waktu / Periode</label>
+                    <label className="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg hover:border-accent-400/60 transition-colors select-none">
                       <input
                         type="checkbox"
                         checked={expIsPresent}
                         onChange={(e) => handlePresentChange(e.target.checked)}
-                        className="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
+                        className="rounded bg-slate-950 border-slate-700 text-accent-400 w-3.5 h-3.5 cursor-pointer"
                       />
                       <span>Masih Bekerja di Sini (Present)</span>
                     </label>
@@ -756,7 +758,7 @@ export default function AdminDashboard() {
                         type="month"
                         value={expStartDate}
                         onChange={(e) => handleStartDateChange(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-sky-500 [color-scheme:dark]"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-md px-3 py-2 text-xs text-white focus:border-accent-400 [color-scheme:dark]"
                         required
                       />
                     </div>
@@ -764,19 +766,15 @@ export default function AdminDashboard() {
                     <div>
                       <span className="block text-[11px] font-medium text-slate-400 mb-1">Selesai</span>
                       {expIsPresent ? (
-                        <div className="w-full bg-slate-900/50 border border-slate-800/80 rounded-xl px-3 py-2 text-xs text-sky-400 font-semibold flex items-center justify-between h-[34px]">
+                        <div className="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-xs text-accent-400 font-semibold flex items-center h-[38px]">
                           <span>Present (Sekarang)</span>
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-                          </span>
                         </div>
                       ) : (
                         <input
                           type="month"
                           value={expEndDate}
                           onChange={(e) => handleEndDateChange(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-sky-500 [color-scheme:dark]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-md px-3 py-2 text-xs text-white focus:border-accent-400 [color-scheme:dark]"
                           required={!expIsPresent}
                         />
                       )}
@@ -785,13 +783,12 @@ export default function AdminDashboard() {
 
                   {/* Live Date and Dynamic Duration Preview */}
                   {expForm.date && (
-                    <div className="flex items-center justify-between bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-xl text-xs">
+                    <div className="flex items-center justify-between bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-md text-xs">
                       <div className="flex items-center gap-1.5 text-slate-300">
                         <span className="text-slate-400 font-medium">Format:</span>
                         <span className="font-semibold text-white">{expForm.date}</span>
                       </div>
-                      <div className="text-sky-400 font-semibold flex items-center gap-1">
-                        <span>⏳</span>
+                      <div className="text-accent-400 font-semibold">
                         <span>{getExperienceDuration(expForm.date, expForm.duration) || '1 mo'}</span>
                       </div>
                     </div>
@@ -803,14 +800,14 @@ export default function AdminDashboard() {
                   placeholder="Lokasi (mis: Pasuruan, Indonesia)"
                   value={expForm.location}
                   onChange={(e) => setExpForm({ ...expForm, location: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                 />
 
                 <textarea
                   placeholder="Deskripsi (optional)"
                   value={expForm.description || ''}
                   onChange={(e) => setExpForm({ ...expForm, description: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none h-20"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white h-20"
                 />
 
                 <div>
@@ -819,7 +816,7 @@ export default function AdminDashboard() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleImageUpload(e, setExpForm)}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400 hover:file:bg-slate-700"
+                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-accent-400 hover:file:bg-slate-700"
                   />
                   {expForm.logo && <img src={expForm.logo} alt="Preview" className="h-12 w-12 object-contain mt-2 rounded-lg border border-slate-800 bg-slate-950" />}
                 </div>
@@ -829,14 +826,14 @@ export default function AdminDashboard() {
                   placeholder="Skills (pisahkan koma: React, Node.js)"
                   value={Array.isArray(expForm.skills) ? expForm.skills.join(', ') : expForm.skills}
                   onChange={(e) => setExpForm({ ...expForm, skills: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                 />
 
                 <div className="flex gap-2 pt-2">
                   <button
                     type="submit"
                     disabled={loading || uploading}
-                    className="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold text-sm rounded-md transition-all disabled:opacity-50"
                   >
                     {editingId ? 'Update' : 'Simpan'}
                   </button>
@@ -863,7 +860,7 @@ export default function AdminDashboard() {
                         setExpEndDate('');
                         setExpIsPresent(false);
                       }}
-                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-xl"
+                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-md"
                     >
                       Batal
                     </button>
@@ -876,16 +873,16 @@ export default function AdminDashboard() {
             <div className="lg:col-span-2 space-y-3">
               <h2 className="text-xl font-bold text-white mb-4">Daftar Experience ({experiences.length})</h2>
               {experiences.map((exp) => (
-                <div key={exp._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl flex items-center justify-between gap-4">
+                <div key={exp._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-md flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     {exp.logo ? (
                       <img src={exp.logo} alt={exp.company} className="h-10 w-10 object-contain rounded-lg border border-slate-800 bg-white/5 p-1" />
                     ) : (
-                      <div className="h-10 w-10 bg-slate-800 rounded-lg flex items-center justify-center text-sky-400 font-bold">{exp.initials || 'XP'}</div>
+                      <div className="h-10 w-10 bg-slate-800 rounded-lg flex items-center justify-center text-accent-400 font-bold">{exp.initials || 'XP'}</div>
                     )}
                     <div>
                       <h3 className="font-bold text-white text-base">{exp.title}</h3>
-                      <p className="text-xs text-sky-400 font-medium">{exp.company} • <span className="text-slate-400">{exp.date} {getExperienceDuration(exp.date, exp.duration) ? `· ${getExperienceDuration(exp.date, exp.duration)}` : ''}</span></p>
+                      <p className="text-xs text-accent-400 font-medium">{exp.company} • <span className="text-slate-400">{exp.date} {getExperienceDuration(exp.date, exp.duration) ? `· ${getExperienceDuration(exp.date, exp.duration)}` : ''}</span></p>
                     </div>
                   </div>
 
@@ -899,7 +896,7 @@ export default function AdminDashboard() {
                         setExpEndDate(parsed.endMonth);
                         setExpIsPresent(parsed.isPresent);
                       }}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-semibold rounded-lg"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-accent-400 text-xs font-semibold rounded-lg"
                     >
                       Edit
                     </button>
@@ -920,13 +917,13 @@ export default function AdminDashboard() {
         {activeTab === 'projects' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Form */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl space-y-4">
+            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-md space-y-4">
               <h2 className="text-xl font-bold text-white">{editingId ? 'Edit Proyek' : 'Tambah Proyek'}</h2>
               <form onSubmit={saveProject} className="space-y-3">
                 <select
                   value={projForm.category}
                   onChange={(e) => setProjForm({ ...projForm, category: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-3 py-2.5 text-sm text-white"
                 >
                   <option value="client">Client Project (Professional)</option>
                   <option value="private">Private / Personal Project</option>
@@ -937,7 +934,7 @@ export default function AdminDashboard() {
                   placeholder="Judul Proyek"
                   value={projForm.title}
                   onChange={(e) => setProjForm({ ...projForm, title: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                   required
                 />
 
@@ -946,14 +943,14 @@ export default function AdminDashboard() {
                   placeholder="Periode (mis: May 2026)"
                   value={projForm.period}
                   onChange={(e) => setProjForm({ ...projForm, period: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                 />
 
                 <textarea
                   placeholder="Deskripsi Proyek"
                   value={projForm.description}
                   onChange={(e) => setProjForm({ ...projForm, description: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none h-24"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white h-24"
                   required
                 />
 
@@ -963,9 +960,9 @@ export default function AdminDashboard() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleImageUpload(e, setProjForm)}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400"
+                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-accent-400"
                   />
-                  {projForm.image && <img src={projForm.image} alt="Preview" className="h-20 w-full object-cover mt-2 rounded-xl border border-slate-800" />}
+                  {projForm.image && <img src={projForm.image} alt="Preview" className="h-20 w-full object-cover mt-2 rounded-md border border-slate-800" />}
                 </div>
 
                 <input
@@ -973,7 +970,7 @@ export default function AdminDashboard() {
                   placeholder="Tags (pisahkan koma: Next.js, React, MongoDB)"
                   value={Array.isArray(projForm.tags) ? projForm.tags.join(', ') : projForm.tags}
                   onChange={(e) => setProjForm({ ...projForm, tags: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                 />
 
                 <input
@@ -981,7 +978,7 @@ export default function AdminDashboard() {
                   placeholder="Link Website (optional)"
                   value={projForm.link || ''}
                   onChange={(e) => setProjForm({ ...projForm, link: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                 />
 
                 <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer pt-1">
@@ -989,11 +986,11 @@ export default function AdminDashboard() {
                     type="checkbox"
                     checked={projForm.featured || false}
                     onChange={(e) => setProjForm({ ...projForm, featured: e.target.checked })}
-                    className="rounded bg-slate-950 border-slate-800 text-sky-500 focus:ring-0"
+                    className="rounded bg-slate-950 border-slate-800 text-accent-400"
                   />
                   Proyek unggulan (tampil besar di bagian atas)
                 </label>
-                <p className="text-xs text-slate-500 -mt-1">
+                <p className="text-xs text-slate-400 -mt-1">
                   Disarankan 3 proyek. Kalau tidak ada yang dicentang, situs memakai 3 proyek industri terbaru.
                 </p>
 
@@ -1001,7 +998,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     disabled={loading || uploading}
-                    className="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold text-sm rounded-md transition-all disabled:opacity-50"
                   >
                     {editingId ? 'Update Proyek' : 'Simpan Proyek'}
                   </button>
@@ -1023,7 +1020,7 @@ export default function AdminDashboard() {
                           featured: false,
                         });
                       }}
-                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-xl"
+                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-md"
                     >
                       Batal
                     </button>
@@ -1036,12 +1033,12 @@ export default function AdminDashboard() {
             <div className="lg:col-span-2 space-y-3">
               <h2 className="text-xl font-bold text-white mb-4">Daftar Proyek ({projects.length})</h2>
               {projects.map((proj) => (
-                <div key={proj._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl flex items-center justify-between gap-4">
+                <div key={proj._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-md flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     {proj.image && <img src={proj.image} alt={proj.title} className="h-12 w-16 object-cover rounded-lg border border-slate-800 bg-slate-950" />}
                     <div>
                       <h3 className="font-bold text-white text-sm line-clamp-1">{proj.title}</h3>
-                      <p className="text-xs text-sky-400 font-semibold">{proj.category === 'client' ? 'Client Project' : 'Private Project'}{proj.featured ? ' · Unggulan' : ''}</p>
+                      <p className="text-xs text-accent-400 font-semibold">{proj.category === 'client' ? 'Client Project' : 'Private Project'}{proj.featured ? ' · Unggulan' : ''}</p>
                     </div>
                   </div>
 
@@ -1051,7 +1048,7 @@ export default function AdminDashboard() {
                         setEditingId(proj._id);
                         setProjForm(proj);
                       }}
-                      className="px-3 py-1.5 bg-slate-800 text-sky-400 text-xs font-semibold rounded-lg"
+                      className="px-3 py-1.5 bg-slate-800 text-accent-400 text-xs font-semibold rounded-lg"
                     >
                       Edit
                     </button>
@@ -1072,13 +1069,13 @@ export default function AdminDashboard() {
         {activeTab === 'skills' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Form */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl space-y-4">
+            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-md space-y-4">
               <h2 className="text-xl font-bold text-white">{editingId ? 'Edit Skill' : 'Tambah Skill'}</h2>
               <form onSubmit={saveSkill} className="space-y-3">
                 <select
                   value={skillForm.type}
                   onChange={(e) => setSkillForm({ ...skillForm, type: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-3 py-2.5 text-sm text-white"
                 >
                   <option value="hard">Hard Skill (dengan level %)</option>
                   <option value="soft">Soft Skill</option>
@@ -1089,7 +1086,7 @@ export default function AdminDashboard() {
                   placeholder="Nama Skill (mis: Next.js)"
                   value={skillForm.name}
                   onChange={(e) => setSkillForm({ ...skillForm, name: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                   required
                 />
 
@@ -1102,7 +1099,7 @@ export default function AdminDashboard() {
                       max="100"
                       value={skillForm.level}
                       onChange={(e) => setSkillForm({ ...skillForm, level: Number(e.target.value) })}
-                      className="w-full accent-sky-500 cursor-pointer"
+                      className="w-full accent-accent-400 cursor-pointer"
                     />
                   </div>
                 )}
@@ -1111,7 +1108,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold text-sm rounded-md transition-all disabled:opacity-50"
                   >
                     {editingId ? 'Update Skill' : 'Simpan Skill'}
                   </button>
@@ -1122,7 +1119,7 @@ export default function AdminDashboard() {
                         setEditingId(null);
                         setSkillForm({ _id: '', type: 'hard', name: '', level: 70 });
                       }}
-                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-xl"
+                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-md"
                     >
                       Batal
                     </button>
@@ -1136,13 +1133,13 @@ export default function AdminDashboard() {
               <h2 className="text-xl font-bold text-white">Daftar Hard Skills ({skills.hardSkills?.length || 0})</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {skills.hardSkills?.map((s) => (
-                  <div key={s._id} className="bg-slate-900/60 border border-slate-800 p-3 rounded-xl flex items-center justify-between">
+                  <div key={s._id} className="bg-slate-900/60 border border-slate-800 p-3 rounded-md flex items-center justify-between">
                     <div>
                       <h4 className="font-bold text-white text-sm">{s.name}</h4>
-                      <p className="text-xs text-sky-400 font-semibold">{s.level}%</p>
+                      <p className="text-xs text-accent-400 font-semibold">{s.level}%</p>
                     </div>
                     <div className="flex gap-1">
-                      <button onClick={() => { setEditingId(s._id); setSkillForm(s); }} className="px-2 py-1 bg-slate-800 text-sky-400 text-xs rounded">Edit</button>
+                      <button onClick={() => { setEditingId(s._id); setSkillForm(s); }} className="px-2 py-1 bg-slate-800 text-accent-400 text-xs rounded">Edit</button>
                       <button onClick={() => deleteSkill(s._id)} className="px-2 py-1 bg-rose-500/10 text-rose-400 text-xs rounded">Hapus</button>
                     </div>
                   </div>
@@ -1152,7 +1149,7 @@ export default function AdminDashboard() {
               <h2 className="text-xl font-bold text-white pt-4">Daftar Soft Skills ({skills.softSkills?.length || 0})</h2>
               <div className="flex flex-wrap gap-2">
                 {skills.softSkills?.map((s) => (
-                  <div key={s._id} className="bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm text-slate-300">
+                  <div key={s._id} className="bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-md flex items-center gap-2 text-sm text-slate-300">
                     <span>{s.name}</span>
                     <button onClick={() => deleteSkill(s._id)} className="text-rose-400 hover:text-rose-300 font-bold">×</button>
                   </div>
@@ -1166,7 +1163,7 @@ export default function AdminDashboard() {
         {activeTab === 'achievements' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Form */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl space-y-4">
+            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-md space-y-4">
               <h2 className="text-xl font-bold text-white">{editingId ? 'Edit Prestasi' : 'Tambah Prestasi / Lomba'}</h2>
               <form onSubmit={saveAchievement} className="space-y-3">
                 <input
@@ -1174,7 +1171,7 @@ export default function AdminDashboard() {
                   placeholder="Nama Lomba / Kompetisi"
                   value={achForm.title}
                   onChange={(e) => setAchForm({ ...achForm, title: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                   required
                 />
 
@@ -1183,7 +1180,7 @@ export default function AdminDashboard() {
                   placeholder="Tahun / Tanggal (mis: 2026)"
                   value={achForm.date}
                   onChange={(e) => setAchForm({ ...achForm, date: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                   required
                 />
 
@@ -1191,7 +1188,7 @@ export default function AdminDashboard() {
                   placeholder="Deskripsi Singkat"
                   value={achForm.description}
                   onChange={(e) => setAchForm({ ...achForm, description: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none h-20"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white h-20"
                 />
 
                 <div>
@@ -1200,16 +1197,16 @@ export default function AdminDashboard() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleImageUpload(e, setAchForm)}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400"
+                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-accent-400"
                   />
-                  {achForm.image && <img src={achForm.image} alt="Preview" className="h-20 w-full object-cover mt-2 rounded-xl border border-slate-800" />}
+                  {achForm.image && <img src={achForm.image} alt="Preview" className="h-20 w-full object-cover mt-2 rounded-md border border-slate-800" />}
                 </div>
 
                 <div className="flex gap-2 pt-2">
                   <button
                     type="submit"
                     disabled={loading || uploading}
-                    className="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold text-sm rounded-md transition-all disabled:opacity-50"
                   >
                     {editingId ? 'Update Prestasi' : 'Simpan Prestasi'}
                   </button>
@@ -1220,7 +1217,7 @@ export default function AdminDashboard() {
                         setEditingId(null);
                         setAchForm({ _id: '', title: '', description: '', date: '', image: '', cloudinaryPublicId: '' });
                       }}
-                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-xl"
+                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-md"
                     >
                       Batal
                     </button>
@@ -1233,12 +1230,12 @@ export default function AdminDashboard() {
             <div className="lg:col-span-2 space-y-3">
               <h2 className="text-xl font-bold text-white mb-4">Daftar Prestasi & Lomba ({achievements.length})</h2>
               {achievements.map((ach) => (
-                <div key={ach._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl flex items-center justify-between gap-4">
+                <div key={ach._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-md flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     {ach.image && <img src={ach.image} alt={ach.title} className="h-12 w-16 object-cover rounded-lg border border-slate-800 bg-slate-950" />}
                     <div>
                       <h3 className="font-bold text-white text-sm">{ach.title}</h3>
-                      <p className="text-xs text-sky-400">{ach.date}</p>
+                      <p className="text-xs text-accent-400">{ach.date}</p>
                     </div>
                   </div>
 
@@ -1248,7 +1245,7 @@ export default function AdminDashboard() {
                         setEditingId(ach._id);
                         setAchForm(ach);
                       }}
-                      className="px-3 py-1.5 bg-slate-800 text-sky-400 text-xs font-semibold rounded-lg"
+                      className="px-3 py-1.5 bg-slate-800 text-accent-400 text-xs font-semibold rounded-lg"
                     >
                       Edit
                     </button>
@@ -1269,7 +1266,7 @@ export default function AdminDashboard() {
         {activeTab === 'copyrights' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Form */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl space-y-4">
+            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-md space-y-4">
               <h2 className="text-xl font-bold text-white">{editingId ? 'Edit Hak Cipta' : 'Tambah Hak Cipta (HKI)'}</h2>
               <form onSubmit={saveCopyright} className="space-y-3">
                 <div>
@@ -1279,7 +1276,7 @@ export default function AdminDashboard() {
                     placeholder="Judul Ciptaan (mis: AIDA V2: Sistem Reklame...)"
                     value={copyrightForm.title}
                     onChange={(e) => setCopyrightForm({ ...copyrightForm, title: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     required
                   />
                 </div>
@@ -1292,7 +1289,7 @@ export default function AdminDashboard() {
                       placeholder="mis: Program Komputer"
                       value={copyrightForm.type}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, type: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                       required
                     />
                   </div>
@@ -1302,7 +1299,7 @@ export default function AdminDashboard() {
                       type="number"
                       value={copyrightForm.order}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, order: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     />
                   </div>
                 </div>
@@ -1315,7 +1312,7 @@ export default function AdminDashboard() {
                       placeholder="mis: 001417127"
                       value={copyrightForm.registrationNumber}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, registrationNumber: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     />
                   </div>
                   <div>
@@ -1325,7 +1322,7 @@ export default function AdminDashboard() {
                       placeholder="mis: EC002026143438"
                       value={copyrightForm.applicationNumber}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, applicationNumber: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     />
                   </div>
                 </div>
@@ -1338,7 +1335,7 @@ export default function AdminDashboard() {
                       placeholder="mis: 14 Agustus 2026"
                       value={copyrightForm.date}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, date: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     />
                   </div>
                   <div>
@@ -1348,7 +1345,7 @@ export default function AdminDashboard() {
                       placeholder="mis: Politeknik Negeri Malang"
                       value={copyrightForm.holder}
                       onChange={(e) => setCopyrightForm({ ...copyrightForm, holder: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2.5 text-sm text-white"
                     />
                   </div>
                 </div>
@@ -1359,7 +1356,7 @@ export default function AdminDashboard() {
                     placeholder="Nama 1, Nama 2, Muhammad Naufal Pratomo..."
                     value={copyrightForm.creators}
                     onChange={(e) => setCopyrightForm({ ...copyrightForm, creators: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white outline-none h-20"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2 text-sm text-white h-20"
                   />
                 </div>
 
@@ -1369,7 +1366,7 @@ export default function AdminDashboard() {
                     placeholder="Deskripsi ciptaan..."
                     value={copyrightForm.description}
                     onChange={(e) => setCopyrightForm({ ...copyrightForm, description: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white outline-none h-16"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-md px-4 py-2 text-sm text-white h-16"
                   />
                 </div>
 
@@ -1377,7 +1374,7 @@ export default function AdminDashboard() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-semibold text-slate-400">Berkas Sertifikat Ciptaan (PDF / Gambar)</label>
-                    <span className="text-[10px] text-sky-400 font-medium">Bisa upload .pdf langsung</span>
+                    <span className="text-[10px] text-accent-400 font-medium">Bisa upload .pdf langsung</span>
                   </div>
                   <input
                     type="file"
@@ -1393,11 +1390,11 @@ export default function AdminDashboard() {
                         };
                       });
                     })}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400"
+                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-accent-400"
                   />
                   {copyrightForm.certificateImage && (
                     copyrightForm.certificateImage.toLowerCase().endsWith('.pdf') ? (
-                      <div className="flex items-center gap-2 p-3 mt-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-sky-400">
+                      <div className="flex items-center gap-2 p-3 mt-2 bg-slate-950 border border-slate-800 rounded-md text-xs text-accent-400">
                         <svg className="w-5 h-5 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
                         </svg>
@@ -1405,7 +1402,7 @@ export default function AdminDashboard() {
                         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">PDF Terunggah</span>
                       </div>
                     ) : (
-                      <img src={copyrightForm.certificateImage} alt="Preview Sertifikat" className="h-20 w-full object-cover mt-2 rounded-xl border border-slate-800" />
+                      <img src={copyrightForm.certificateImage} alt="Preview Sertifikat" className="h-20 w-full object-cover mt-2 rounded-md border border-slate-800" />
                     )
                   )}
                 </div>
@@ -1417,11 +1414,11 @@ export default function AdminDashboard() {
                     type="file"
                     accept="image/*,application/pdf"
                     onChange={handleAttachmentUpload}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400"
+                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-accent-400"
                   />
                   {copyrightForm.attachmentImage && (
                     copyrightForm.attachmentImage.toLowerCase().endsWith('.pdf') ? (
-                      <div className="flex items-center gap-2 p-3 mt-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-sky-400">
+                      <div className="flex items-center gap-2 p-3 mt-2 bg-slate-950 border border-slate-800 rounded-md text-xs text-accent-400">
                         <svg className="w-5 h-5 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
                         </svg>
@@ -1429,7 +1426,7 @@ export default function AdminDashboard() {
                         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">PDF</span>
                       </div>
                     ) : (
-                      <img src={copyrightForm.attachmentImage} alt="Preview Lampiran" className="h-20 w-full object-cover mt-2 rounded-xl border border-slate-800" />
+                      <img src={copyrightForm.attachmentImage} alt="Preview Lampiran" className="h-20 w-full object-cover mt-2 rounded-md border border-slate-800" />
                     )
                   )}
                 </div>
@@ -1441,7 +1438,7 @@ export default function AdminDashboard() {
                     id="copyFeatured"
                     checked={copyrightForm.featured !== false}
                     onChange={(e) => setCopyrightForm({ ...copyrightForm, featured: e.target.checked })}
-                    className="w-4 h-4 rounded text-sky-600 bg-slate-950 border-slate-800 focus:ring-sky-500"
+                    className="w-4 h-4 rounded bg-slate-950 border-slate-700 text-accent-400 focus:ring-accent-400"
                   />
                   <label htmlFor="copyFeatured" className="text-xs text-slate-300 font-medium cursor-pointer">
                     Tampilkan sebagai sorotan di Beranda
@@ -1452,7 +1449,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     disabled={loading || uploading}
-                    className="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold text-sm rounded-md transition-all disabled:opacity-50"
                   >
                     {editingId ? 'Update Hak Cipta' : 'Simpan Hak Cipta'}
                   </button>
@@ -1479,7 +1476,7 @@ export default function AdminDashboard() {
                           order: 1,
                         });
                       }}
-                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-xl"
+                      className="px-4 py-2.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-md"
                     >
                       Batal
                     </button>
@@ -1494,14 +1491,14 @@ export default function AdminDashboard() {
               {copyrights.map((item) => {
                 const creatorsText = Array.isArray(item.creators) ? item.creators.join(', ') : item.creators;
                 return (
-                  <div key={item._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div key={item._id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       {item.certificateImage && (
                         <img src={item.certificateImage} alt={item.title} className="h-14 w-20 object-cover rounded-lg border border-slate-800 bg-slate-950 shrink-0" />
                       )}
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 font-medium">
+                          <span className="text-[11px] px-2 py-0.5 rounded bg-accent-950 text-accent-300 border border-accent-800 font-medium">
                             {item.type}
                           </span>
                           {item.registrationNumber && (
@@ -1522,7 +1519,7 @@ export default function AdminDashboard() {
                             creators: Array.isArray(item.creators) ? item.creators.join(', ') : item.creators || '',
                           });
                         }}
-                        className="px-3 py-1.5 bg-slate-800 text-sky-400 text-xs font-semibold rounded-lg hover:bg-slate-700 transition-colors"
+                        className="px-3 py-1.5 bg-slate-800 text-accent-400 text-xs font-semibold rounded-lg hover:bg-slate-700 transition-colors"
                       >
                         Edit
                       </button>
@@ -1540,6 +1537,6 @@ export default function AdminDashboard() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }
