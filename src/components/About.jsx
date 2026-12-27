@@ -5,7 +5,8 @@ const FACTS = [
   { label: 'Fokus', value: 'Pengembangan web full-stack: Next.js, React, Node.js, Laravel' },
   {
     label: 'Pengalaman',
-    value: 'Magang dan freelance di PT Indolakto, PT Utero Kreatif Indonesia, dan PT Palma Serasih Tbk',
+    value:
+      'Magang di PT Indolakto dan PT Utero Kreatif Indonesia. Freelance untuk PT Palma Serasih Tbk serta dua perusahaan perkebunan sawit (nama tidak disebutkan demi privasi).',
   },
 ];
 
